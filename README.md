@@ -1,74 +1,74 @@
 # Margio
 
-在 Codex 侧栏阅读本地书籍，边等待任务，边保留自己的阅读空间。
+English | [简体中文](README.zh-CN.md)
 
-> 早期版本。当前在 macOS 的 Codex 桌面版上开发；其他操作系统和 Codex 版本尚需验证。
+Read local books in the Codex sidebar while your tasks run.
 
-## 功能
+## Features
 
-- 导入 PDF、TXT 和 Markdown，搜索、排序和移除书籍；保存书架、阅读设置和阅读位置。
-- PDF 支持单页与连续滚动、左右方向键翻页、页面缩放和夜间配色；文本支持字号和阅读宽度调整。
-- 界面跟随 Codex 提供的深浅主题和语言。支持中、英文；宿主未提供语言时使用运行环境的语言，其他语言暂回退为英文。
+- Import PDF, TXT, and Markdown files; search, sort, and remove books. Your library, reading settings, and progress are saved locally.
+- Read PDFs in single-page or continuous-scroll mode, turn pages with the left and right arrow keys, zoom, and use a night color scheme. Adjust font size and reading width for text.
+- Follow the theme and language provided by Codex. The interface supports English and Chinese; if the host does not provide a language, Margio uses the runtime language. Other languages fall back to English.
 
-当前不支持 EPUB、Apple Books 中受 DRM 保护的书籍，也不能保证所有扫描版 PDF 或特殊排版的显示效果。PDF 夜间配色可能改变图片颜色。
+EPUB and DRM-protected Apple Books are not supported. Some scanned PDFs or unusual layouts may not display as expected. The PDF night color scheme may change image colors.
 
-## 环境要求
+## Requirements
 
-- 支持本地插件及侧栏 MCP App 的 Codex 桌面版。
-- Node.js 22.13 或更新版本，且 Codex 启动插件时的 `PATH` 中可找到 `node`。
-- 从源码构建需要 pnpm 10.33.0。仓库包含已构建的 `dist`，运行时不需要安装项目依赖。
+- Codex desktop with local plugin and sidebar MCP App support.
+- Node.js 22.13 or later, available on the `PATH` used by Codex when it starts the plugin.
+- pnpm 10.33.0 to build from source. The repository includes a built `dist`, so project dependencies are not required at runtime.
 
-在终端运行 `node --version` 可检查 Node；图形界面启动的 Codex 使用的 `PATH` 可能与终端不同。如果插件无法启动，请检查 Codex 环境是否能找到 Node，然后完全退出并重启 Codex。
+The `PATH` used by Codex when launched from the graphical interface may differ from your terminal's `PATH`. If the plugin does not start, check that Codex can find Node, then quit and restart Codex.
 
-## 安装与开始阅读
+## Install and start reading
 
-### 1. 准备环境
+### 1. Check your environment
 
-打开 macOS 的“终端”，分别输入：
+Open Terminal on macOS and run:
 
 ```sh
 node --version
 codex --version
 ```
 
-如果第一条命令显示的 Node.js 版本低于 22.13，或提示找不到 `node`，请先安装或升级 Node.js。如果第二条提示找不到 `codex`，请先安装 Codex 命令行工具。安装后重新打开终端，再检查一次。
+Install or upgrade Node.js if the first command is missing or reports a version below 22.13. If the second command is missing, install the Codex CLI. Reopen Terminal and check again after installation.
 
-### 2. 安装插件
+### 2. Install the plugin
 
-下载并解压本项目。在终端输入 `cd `（注意末尾空格），把解压后的 Margio 文件夹拖进终端，按回车。确认终端已进入项目文件夹后，依次运行：
+Download and extract this repository. In Terminal, type `cd ` (including the space), drag the extracted Margio folder into the window, and press Enter. From the project folder, run:
 
 ```sh
 codex plugin marketplace add .
 codex plugin add codex-reader@margio
 ```
 
-安装完成后，完全退出并重新打开 Codex。
+Quit Codex completely and reopen it after installation.
 
-### 3. 打开书架
+### 3. Open your library
 
-1. 在 Codex 打开任意一个对话，点击窗口右上角的侧栏按钮。
-2. 在侧栏新标签页中，点击 **New** 旁的 **···**，选择 **Margio**。不同 Codex 版本的入口可能略有不同。
-3. 第一次打开时，点击 **添加书籍**，选择本机的 PDF、TXT 或 Markdown 文件。等待导入完成后，点击书架中的书即可阅读。
-4. 下次打开 Margio，可从书架重新进入书籍，继续上次的阅读位置。侧栏标签是否跨对话保持，由 Codex 决定。
+1. Open a conversation in Codex and click the sidebar button in the upper-right corner.
+2. In the sidebar's new tab, click **···** next to **New**, then select **Margio**. The entry point may vary between Codex versions.
+3. Click **Add books** and select local PDF, TXT, or Markdown files. Once the import finishes, select a book from your library to start reading.
+4. Reopen the book from your library to continue from your saved position. Whether the sidebar tab stays open across conversations is controlled by Codex.
 
-### 4. 调整阅读体验
+### 4. Adjust your reading experience
 
-阅读时点击 **设置**，可以调整背景、阅读方式和阅读宽度；文本还可调整字号。PDF 阅读界面底部提供上一页、下一页和缩放按钮，也可以使用键盘左右方向键翻页。滚动阅读时直接使用鼠标滚轮或触控板。
+Click **Settings** while reading to change the background, reading mode, or reading width. For text, you can also adjust the font size. PDF controls at the bottom let you turn pages and zoom; the left and right arrow keys also turn pages. Use your mouse wheel or trackpad for continuous scrolling.
 
-### 遇到问题？
+### Troubleshooting
 
-- **侧栏菜单里没有 Margio**：确认两条安装命令都已成功执行，完全退出并重新打开 Codex，再检查侧栏新标签页菜单。
-- **插件打不开**：确认 Node 版本符合要求。图形界面启动的 Codex 使用的 `PATH` 可能与终端不同；终端能运行 `node` 并不保证 Codex 也能找到它。
-- **书籍添加失败**：确认文件格式受支持且文件没有损坏。受密码保护的 PDF 暂不支持。
-- **更换电脑后没有书架**：阅读数据保存在本机，不会自动跨设备同步；请参考下方的本地数据说明备份。
+- **Margio is missing from the sidebar menu:** Check that both installation commands completed successfully, quit and reopen Codex, and check the sidebar's new tab menu again.
+- **The plugin does not open:** Check your Node version and the `PATH` available to Codex. A working `node` command in Terminal does not necessarily mean the graphical application can find it.
+- **A book fails to import:** Check that the file uses a supported format and is not damaged. Password-protected PDFs are not currently supported.
+- **Your library is missing on another computer:** Reading data stays on your device and does not sync automatically. See the backup information below.
 
-## 本地数据
+## Local data
 
-Margio 将导入的书籍副本、书架索引、偏好和 PDF 进度写入 `~/.codex/reader-progress/`。移除书架中的书会删除 Margio 的副本，不删除原始文件；PDF 历史页码保留。请按需备份这个目录；卸载插件不应被视为已删除数据。
+Margio stores imported book copies, the library index, preferences, and PDF reading positions in `~/.codex/reader-progress/`. Removing a book deletes Margio's local copy, but not your original file; the PDF's saved page position is retained. Back up this directory as needed. Uninstalling the plugin should not be treated as deleting this data.
 
-应用界面资源声明不需要额外的网络域名。书籍选择和数据存储使用本地插件进程；Codex 宿主本身的网络行为与隐私设置请参照宿主文档。
+The app's UI resource declares no additional network domains. Book selection and storage use the local plugin process; refer to the host's documentation for Codex's own network behavior and privacy settings.
 
-## 开发与验证
+## Development and checks
 
 ```sh
 pnpm install --frozen-lockfile
@@ -77,8 +77,8 @@ pnpm check
 node scripts/collect-notices.mjs
 ```
 
-`pnpm check` 使用临时数据目录，检查 MCP 启动、书籍导入和删除、设置及阅读进度恢复，不会操作已有书架。测试没有覆盖所有 Codex 桌面界面交互。修改依赖或重新打包时，应重新生成并检查第三方声明。
+`pnpm check` uses a temporary data directory to check MCP startup, book import and removal, settings, and reading progress restoration without touching an existing library. It does not cover every Codex desktop interaction. Regenerate and review the third-party notices when dependencies or bundles change.
 
-## 许可证
+## License
 
-项目代码采用 MIT 许可证，见 [LICENSE](LICENSE)。随构建产物分发的第三方组件及 PDF.js 资源分别受其许可证约束，见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) 与 [PDF.js 资源声明](plugins/codex-reader/dist/licenses/)。
+Project code is licensed under the [MIT License](LICENSE). Bundled third-party components and PDF.js resources are subject to their own licenses; see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) and the [PDF.js resource notices](plugins/codex-reader/dist/licenses/).
