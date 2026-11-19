@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><title>Margio</title></head>
+<body>
+  <div class="reader-shell">
+    <header class="toolbar">
+      <div class="toolbar-top">
+        <button id="back-library" class="icon-button" type="button" aria-label="返回书架" hidden>←</button>
+        <div class="toolbar-heading"><span class="logo" aria-hidden="true"><img src="__MARGIO_LOGO__" alt="" /></span><strong>Margio</strong></div>
+        <button id="open-file" class="btn btn-secondary" type="button">＋ 添加</button>
+        <button id="toolbar-toggle" class="btn btn-secondary" type="button" aria-expanded="true" aria-controls="toolbar-settings" hidden>设置</button>
+        <input id="file" type="file" accept=".pdf,.txt,.md,.markdown,application/pdf,text/plain,text/markdown" multiple hidden />
+      </div>
+      <div id="toolbar-settings" hidden>
+        <div class="settings-title"><strong id="current-book"></strong><button id="hide-settings" class="icon-button" type="button" aria-label="收起设置">⌃</button></div>
+        <div class="settings-grid">
+          <label>背景<select id="theme" class="form-control"><option value="auto">跟随 Codex</option><option value="dark">深色</option><option value="light">浅色</option><option value="paper">暖纸</option></select></label>
+          <label>阅读方式<select id="pdf-mode" class="form-control"><option value="continuous">连续滚动</option><option value="page">单页翻阅</option></select></label>
+          <label id="pdf-color-group">PDF 页面<select id="pdf-colors" class="form-control"><option value="original">原色</option><option value="night">夜间（图片会变色）</option></select></label>
+          <label class="width-setting" for="reading-width"><span>阅读宽度 <output id="reading-width-value">100%</output></span><input id="reading-width" type="range" min="50" max="100" step="1" value="100" /></label>
+          <label id="text-options" for="font-size"><span>字号 <output id="font-size-value">18</output></span><input id="font-size" type="range" min="14" max="28" step="1" value="18" /></label>
+        </div>
+        <select id="pdf-zoom" hidden aria-label="PDF 缩放"><option value="fit">适合宽度</option></select>
+      </div>
+    </header>
+    <section id="library" aria-label="我的书架">
+      <h1>我的书架</h1>
+      <section id="import-panel" aria-label="导入书籍" hidden>
+        <p id="import-message" role="status"></p>
+        <p id="import-file" class="muted" hidden></p>
+        <progress id="import-progress" max="100" aria-label="当前文件导入进度" hidden></progress>
+        <ul id="import-results" hidden></ul>
+        <div class="import-actions">
+          <button id="cancel-import" class="btn" type="button" hidden>取消导入</button>
+          <button id="retry-import" class="btn" type="button" hidden>重试未导入的文件</button>
+          <button id="dismiss-import" class="btn" type="button" hidden>关闭提示</button>
+        </div>
+      </section>
+      <div id="library-empty" class="library-empty" hidden><div class="empty-symbol" aria-hidden="true">▤</div><strong>这里还没有书</strong><button id="empty-add" class="btn primary" type="button">＋ 添加书籍</button><small>支持 PDF、TXT、Markdown</small></div>
+      <div id="library-filled" hidden><div class="library-controls"><input id="library-search" type="search" placeholder="搜索书名" aria-label="搜索书名" /><select id="library-sort" aria-label="排序方式"><option value="recent">最近阅读</option><option value="title">书名排序</option></select></div><div class="shelf-label">全部书籍 <span id="book-count"></span></div><div id="book-list" class="book-grid"></div><p id="no-results" class="muted" hidden>没有找到相关书籍</p></div>
+    </section>
+    <main id="reading-area" tabindex="0" aria-label="书籍正文" hidden><article><h1 id="book-title"></h1><div id="book-content"></div><div id="pdf-content" hidden></div></article></main>
+    <footer><span id="status" role="status">正在连接…</span><div id="pdf-options" class="footer-controls" hidden><button id="pdf-prev" type="button" aria-label="上一页">←</button><label class="page-label">第 <input id="pdf-page" type="number" min="1" value="1" aria-label="PDF 页码" /> <span id="pdf-total">/ 1 页</span></label><button id="pdf-next" type="button" aria-label="下一页">→</button><span class="footer-zoom"><button id="pdf-zoom-out" type="button" aria-label="缩小 PDF">−</button><button id="pdf-zoom-reset" type="button" aria-label="恢复适合宽度">100%</button><button id="pdf-zoom-in" type="button" aria-label="放大 PDF">＋</button></span></div><span id="progress" aria-label="阅读进度" hidden>0%</span></footer>
+  </div>
+  <dialog id="remove-dialog"><form method="dialog"><h2>移除这本书？</h2><p id="remove-description"></p><p class="muted">将移除书架中的本地副本；你原来的文件不会被删除。PDF 历史页码会保留。</p><div class="dialog-actions"><button class="btn btn-secondary" value="cancel">取消</button><button id="confirm-remove" class="btn danger" value="default">移除书籍</button></div></form></dialog>
+</body>
+</html>

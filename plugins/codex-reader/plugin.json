@@ -1,0 +1,22 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "codex-reader",
+  "version": "0.6.1",
+  "description": "在 Codex 侧栏管理并阅读本地 PDF、TXT 和 Markdown 书籍。",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Margio",
+        "shortDescription": "在任务旁边继续阅读",
+        "longDescription": "在侧栏管理书架、阅读 PDF、TXT 和 Markdown，记录阅读进度并调整阅读外观。",
+        "category": "Productivity",
+        "capabilities": [
+          "Interactive"
+        ],
+        "defaultPrompt": "打开 Margio 阅读面板。",
+        "logo": "./assets/margio-icon.svg",
+        "composerIcon": "./assets/margio-icon.svg"
+      }
+    }
+  }
+}

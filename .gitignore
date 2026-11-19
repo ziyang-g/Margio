@@ -1,0 +1,6 @@
+node_modules/
+.reader-data/
+.DS_Store
+*.log
+.env
+.env.*
