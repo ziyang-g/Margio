@@ -1,3 +1,4 @@
+import { registerRecords } from "./records.mjs";
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
 import { z } from "zod";
@@ -6,8 +7,8 @@ import { createHash, randomUUID } from "node:crypto";
 import { homedir } from "node:os";
 import { join } from "node:path";
 
-const resourceUri = "ui://codex-reader/panel-v3";
-const server = new McpServer({ name: "codex-reader", version: "0.6.1" });
+const resourceUri = "ui://codex-reader/panel-v5";
+const server = new McpServer({ name: "codex-reader", version: "0.7.1" });
 const progressDirectory = process.env.CODEX_READER_DATA_DIR || join(homedir(), ".codex", "reader-progress");
 const fingerprint = z.string().regex(/^[a-f0-9]{32,64}$/i);
 const pageNumber = z.number().int().min(1).max(1000000);
@@ -41,7 +42,7 @@ server.registerTool(
   "reader_open",
   {
     title: "Margio",
-    description: "在当前对话旁打开 Margio，阅读本机 PDF、TXT 或 Markdown。",
+    description: "在当前对话旁打开 Margio，阅读本机 PDF、EPUB、TXT 或 Markdown。",
     inputSchema: {},
     annotations: { readOnlyHint: true, destructiveHint: false, openWorldHint: false },
     _meta: {
@@ -51,7 +52,7 @@ server.registerTool(
   },
   async () => ({
     content: [{ type: "text", text: "Margio 阅读面板已准备就绪。" }],
-    structuredContent: { ready: true, version: "0.6.1", formats: ["pdf", "txt", "md", "markdown"] },
+    structuredContent: { ready: true, version: "0.7.1", formats: ["pdf", "epub", "txt", "md", "markdown"] },
   }),
 );
 
@@ -93,7 +94,7 @@ server.registerTool("reader_save_progress", {
 // Keep the existing PDF progress directory so users retain their earlier page positions.
 const libraryDirectory = join(progressDirectory, "library");
 const libraryIndex = join(libraryDirectory, "index.json");
-const formatSchema = z.enum(["pdf", "txt", "md", "markdown"]);
+const formatSchema = z.enum(["pdf", "epub", "txt", "md", "markdown"]);
 const bookId = z.string().regex(/^[a-f0-9]{64}$/);
 const uploadId = z.string().uuid();
 const chunkSize = 1024 * 1024;
@@ -205,6 +206,8 @@ server.registerTool("reader_library_remove", { title: "移除书籍副本", inpu
   if (!data.books.some((book) => book.id === id)) return response({ removed: false });
   data.books = data.books.filter((book) => book.id !== id); if (data.activeBookId === id) data.activeBookId = null; await saveLibrary(data);
   await unlink(join(libraryDirectory, `${id}.book`)).catch((error) => { if (error.code !== "ENOENT") throw error; });
+  await unlink(join(libraryDirectory, id + ".cover.json")).catch(() => {});
+  // Keep local annotations by content hash, like historical PDF positions.
   return response({ removed: true });
 }));
 server.registerTool("reader_set_current", { title: "保存当前书籍", inputSchema: { id: bookId.nullable() }, _meta: appOnly }, async ({ id }) => locked(async () => {
@@ -216,4 +219,5 @@ server.registerTool("reader_save_preferences", {
   title: "保存阅读设置", inputSchema: { theme: z.enum(["auto", "dark", "light", "paper"]), width: z.number().int().min(50).max(100), fontSize: z.number().int().min(14).max(28), mode: z.enum(["page", "continuous"]), colors: z.enum(["original", "night"]) }, _meta: appOnly,
 }, async (preferences) => locked(async () => { const data = await loadLibrary(); data.preferences = preferences; await saveLibrary(data); return response({ saved: true }); }));
 
+registerRecords({ server, bookId, locked, loadLibrary, libraryDirectory, progressDirectory, appOnly, response });
 await server.connect(new StdioServerTransport());

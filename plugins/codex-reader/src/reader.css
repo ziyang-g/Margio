@@ -17,7 +17,16 @@ button,input,select { font:inherit } button,select { cursor:pointer } button:dis
 .library-controls { display:flex; gap:8px; margin:20px 0 24px } .library-controls input { flex:1; width:0 } .library-controls select { max-width:110px } .shelf-label { padding-bottom:12px; border-bottom:1px solid var(--reader-border); color:var(--reader-muted); font-size:11px } .book-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(78px,1fr)); gap:22px 14px; padding-top:16px } .book { position:relative; min-width:0 } .book-cover { position:relative; display:flex; width:min(100%,80px); aspect-ratio:3/4; align-items:flex-end; padding:8px; text-align:left; border:0; border-radius:2px 4px 4px 2px; box-shadow:inset 2px 0 #fff2,0 2px 6px #0003; color:white; font-size:10px; overflow:hidden; overflow-wrap:anywhere } .book-title { display:block; border:0; background:none; color:var(--reader-foreground); padding:0; margin:8px 0 5px; text-align:left; font-size:12px; width:100%; overflow:hidden; white-space:nowrap; text-overflow:ellipsis } .book-meta { color:var(--reader-muted); font-size:10px } .book-progress { display:flex; align-items:center; gap:5px; margin-top:6px; font-size:10px; color:var(--reader-muted) } .progress-track { width:37px; height:2px; background:var(--reader-border) } .progress-fill { height:100%; background:var(--reader-muted) } .remove-book { position:absolute; left:min(calc(100% - 20px),58px); top:4px; width:19px; height:19px; color:white; background:#0009; border:0; border-radius:50%; line-height:18px; padding:0; opacity:.7 } #no-results { text-align:center; margin:35px 0 }
 main { overflow:auto; overscroll-behavior:contain; scrollbar-gutter:stable } article { width:var(--reading-width); max-width:42em; margin:0 auto; padding:28px clamp(12px,3vw,28px) 70px } #book-title { font-size:20px; line-height:1.5; margin:0 0 24px; overflow-wrap:anywhere } #book-content { font-size:var(--reader-font-size); line-height:1.95; overflow-wrap:anywhere } #book-content p { margin:0 0 1.2em } #book-content h1,#book-content h2,#book-content h3 { line-height:1.5; margin:1.6em 0 .8em } #book-content pre { overflow:auto; padding:14px; border:1px solid var(--reader-border); border-radius:8px } #book-content code { font-family:var(--font-mono,monospace); font-size:.85em } #book-content blockquote { border-left:3px solid var(--reader-border); padding-left:16px; margin-left:0; color:var(--reader-muted) } #book-content img { max-width:100% } #book-content a { color:inherit } #book-content table { border-collapse:collapse; display:block; overflow:auto } #book-content td,#book-content th { border:1px solid var(--reader-border); padding:6px 10px }
 article.pdf-book { width:100%; max-width:none; padding:14px 16px 48px } article.pdf-book h1 { display:none } #pdf-content { width:max-content; min-width:100%; } #pdf-content canvas { display:block; max-width:none; margin:auto; background:white } #pdf-content[data-colors="night"] canvas { filter:invert(.9) hue-rotate(180deg) } .pdf-page { margin:0 auto 14px; background:#fff } .pdf-page canvas { margin:0 }
-footer { display:flex; align-items:center; gap:8px; padding:9px 14px; border-top:1px solid var(--reader-border); color:var(--reader-muted); font-size:11px; min-width:0 } #status { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; margin-right:auto } #progress { flex:none; font-variant-numeric:tabular-nums } .footer-controls { display:flex; gap:4px; align-items:center; white-space:nowrap } .footer-controls button { border:0; background:none; color:var(--reader-foreground); padding:4px; font-size:13px } .footer-controls input { width:42px; padding:4px; font-size:11px } .footer-zoom { display:flex; align-items:center; border:1px solid var(--reader-border); border-radius:6px } .footer-zoom #pdf-zoom-reset { font-size:10px; min-width:37px }
+footer { display:flex; align-items:center; gap:8px; padding:9px 14px; border-top:1px solid var(--reader-border); color:var(--reader-muted); font-size:11px; min-width:0 } #status { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; margin-right:auto } #progress { flex:none; font-variant-numeric:tabular-nums } .footer-controls { display:flex; gap:4px; align-items:center; white-space:nowrap } .footer-controls button { border:0; background:none; color:var(--reader-foreground); padding:4px; font-size:13px } .footer-controls input { width:42px; padding:4px; font-size:11px } .footer-zoom { display:flex; align-items:center; border:1px solid var(--reader-border); border-radius:6px }  .zoom-value { display:flex; align-items:center; color:var(--reader-foreground); font-variant-numeric:tabular-nums; gap:1px; padding-right:2px }
+#pdf-zoom { width:29px; border:0; background:transparent; color:inherit; padding:4px 1px; text-align:right; font-size:12px; border-radius:3px }
+#pdf-zoom-reset { border-left:1px solid var(--reader-border); color:var(--reader-muted) }
+#pdf-zoom-reset[aria-pressed=true] { color:var(--reader-foreground) }
+#pdf-zoom-reset svg { display:block; width:15px; height:15px; fill:none; stroke:currentColor; stroke-width:1.5; stroke-linecap:round; stroke-linejoin:round }
+@media(max-width:330px) {
+  .footer-controls { gap:1px }
+  .footer-controls button { padding:3px }
+  .footer-controls #pdf-page { width:34px }
+}
 dialog { color:var(--reader-foreground); background:var(--reader-background); border:1px solid var(--reader-border); border-radius:10px; padding:22px; width:min(360px,calc(100vw - 32px)) } dialog::backdrop { background:#0009 } dialog h2 { font-size:16px; margin:0 0 12px } dialog p { font-size:12px; line-height:1.7 } .dialog-actions { display:flex; justify-content:flex-end; gap:8px; margin-top:20px } .danger { color:white; background:#a34440; border-color:#a34440 }
 @media(max-width:360px) { .toolbar { padding:10px 12px } #library { padding:20px 14px } footer { flex-wrap:wrap } .book-grid { grid-template-columns:repeat(auto-fill,minmax(65px,1fr)); gap:18px 10px } }
 .book-grid .book { width:auto; max-width:none; margin:0; padding:0; }
@@ -34,3 +43,110 @@ dialog { color:var(--reader-foreground); background:var(--reader-background); bo
 #import-results { margin: 8px 0; padding-inline-start: 20px; }
 #import-results li + li { margin-top: 5px; }
 .import-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+
+/* The scroll tracker uses the top edge. Let the last page reach it even in tall panels. */
+#reading-area:has(.pdf-book) { container-type:size }
+.pdf-page { height:var(--page-height) }
+.pdf-page:last-child { margin-bottom:max(14px, calc(100cqh - var(--page-height) - 48px)) }
+
+/* Keep the page controls together in the sidebar, even at high zoom. */
+.reader-shell { grid-template-columns:minmax(0,1fr) }
+@media (max-width:440px) {
+  footer:has(#pdf-options:not([hidden])) { flex-wrap:wrap; padding:7px 10px }
+  #pdf-options { margin-right:auto }
+  footer:has(#pdf-options:not([hidden])) #status { flex-basis:100% }
+  #status:has(.page-summary) {
+    position:absolute;
+    width:1px;
+    height:1px;
+    clip-path:inset(50%);
+  }
+}
+
+/* Reading tools */
+.toolbar-top, #reading-tools, .drawer-title, .floating, .record-row, #resume-book {
+  display:flex; align-items:center; gap:6px;
+}
+#reading-tools { margin-left:auto; gap:3px }
+.tool, .floating button, #drawer-items button {
+  border:none; background:transparent; color:inherit; border-radius:7px; padding:6px;
+}
+.tool { width:32px; height:32px; display:grid; place-items:center }
+.tool svg { width:18px; height:18px; fill:none; stroke:currentColor; stroke-width:1.75; stroke-linecap:round; stroke-linejoin:round }
+.tool:hover,.tool[aria-pressed=true],.tool[aria-expanded=true],#drawer-items button:hover,.floating button:hover,#resume-book:hover {
+  background:color-mix(in srgb,var(--reader-foreground) 9%,transparent)
+}
+@media (max-width:390px) {
+  .toolbar-top:has(#reading-tools:not([hidden])) .toolbar-heading strong { display:none }
+}
+@media (max-width:292px) {
+  .toolbar-top:has(#reading-tools:not([hidden])) .toolbar-heading { display:none }
+  #reading-tools {gap:0}
+  .tool { width:28px }
+}
+#resume-book { width:100%; margin-top:18px; padding:12px; background:transparent; color:inherit; border-radius:10px; border:1px solid var(--reader-border); gap:12px }
+#resume-book span { color:var(--reader-muted); flex:none; font-size:11px }
+#resume-book strong { flex:1; text-align:left; overflow:hidden; text-overflow:ellipsis; white-space:nowrap }
+.book-cover img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover }
+.book-cover:has(img) { padding:0 }
+.book-cover { font-size:11px; line-height:1.45 }
+.book-cover:not(:has(img))::before { content:""; position:absolute; top:0; bottom:0; left:4px; border-left:1px solid #fff2 }
+#book-content .epub-chapter + .epub-chapter { border-top:1px solid var(--reader-border); margin-top:2em; padding-top:1em }
+#book-content .txt-heading { font-size:1.2em; font-weight:650; margin:1.8em 0 1em }
+.epub-chapter img { height:auto }
+#reading-area { overflow-anchor:none }
+:root[data-focus] .reader-shell { grid-template-rows:minmax(0,1fr) }
+:root[data-focus] .toolbar,:root[data-focus] footer {
+  position:fixed; left:var(--safe-left,0); right:var(--safe-right,0); background:var(--reader-background);
+  z-index:4; transition:transform .16s ease;
+}
+:root[data-focus] .toolbar { top:var(--safe-top,0); transform:translateY(-102%) }
+:root[data-focus] footer { bottom:var(--safe-bottom,0); transform:translateY(102%) }
+:root[data-focus][data-reveal] :is(.toolbar,footer),:root[data-focus] :is(.toolbar,footer):focus-within,
+:root[data-focus] .toolbar:has(#toolbar-settings:not([hidden])) { transform:none }
+@media(prefers-reduced-motion:reduce) { :root[data-focus] :is(.toolbar,footer) { transition:none } }
+.floating,#reader-toast {
+  position:fixed; z-index:6; color:var(--reader-foreground); background:var(--reader-background);
+  border:1px solid var(--reader-border); border-radius:12px; padding:6px 9px;
+  box-shadow:0 6px 24px #0003; max-width:calc(100vw - 16px);
+}
+#find-bar { top:calc(var(--safe-top,0px) + 8px); left:8px; right:8px; gap:2px }
+#find-bar input {flex:1; width:0; padding:7px}
+#find-count { font-size:11px; color:var(--reader-muted); padding-inline:4px; font-variant-numeric:tabular-nums }
+#find-bar button { font-size:16px }
+#selection-bar,#reader-toast,#task-notice { left:50%; transform:translateX(-50%); width:max-content }
+#selection-bar button { font-weight:550 }
+#selection-bar button + button { border-left:1px solid var(--reader-border); border-radius:0 }
+#reader-toast { bottom:18%; padding:11px 15px; overflow-wrap:anywhere; pointer-events:none }
+#task-notice { bottom:calc(var(--safe-bottom,0px) + 64px) }
+#task-notice span { padding-left:5px }
+#task-read { font-weight:600; text-decoration:underline }
+#drawer, #editor { padding:18px; border-radius:16px; max-height:85dvh; overflow:auto }
+#drawer { padding-top:0 }
+.drawer-title { position:sticky; top:0; background:var(--reader-background); padding:14px 0; justify-content:space-between; border-bottom:1px solid var(--reader-border); margin-bottom:8px }
+.drawer-title h2 { margin:0 }
+#drawer-items button { display:block; text-align:left; line-height:1.55; overflow-wrap:anywhere; padding:10px 6px }
+#drawer-items .jump { width:100%; flex:1; min-width:0 }
+#drawer-items small { color:var(--reader-muted); display:block; padding-top:4px; white-space:pre-wrap }
+.record-row { border-bottom:1px solid var(--reader-border) }
+#drawer-items .record-action { font-size:12px; color:var(--reader-muted); flex:none }
+#bookmark-add { margin:8px 0; width:100% }
+#excerpt { margin:12px 0; padding-left:12px; border-left:2px solid var(--reader-muted); color:var(--reader-muted); max-height:22vh; overflow:auto; white-space:pre-wrap; overflow-wrap:anywhere }
+#editor textarea,#editor select { width:100%; font:inherit; color:inherit; background:transparent; border:1px solid var(--reader-border); border-radius:8px; padding:9px; margin:6px 0; line-height:1.6 }
+::highlight(margio-note) { background-color:#ecb53460; text-decoration:underline #cc922f }
+::highlight(margio-find) { background-color:#f9894385; text-decoration:underline #e46719 }
+/* PDF.js TextLayer aligns selectable glyphs to the page canvas. */
+.pdf-page,.single-sheet { position:relative }
+.single-sheet { margin:auto; width:max-content }
+.textLayer {
+  position:absolute; inset:0; text-align:initial; overflow:clip; line-height:1; letter-spacing:normal;
+  word-spacing:normal; text-size-adjust:none; transform-origin:0 0; forced-color-adjust:none;
+  --min-font-size:1; --text-scale-factor:calc(var(--total-scale-factor) * var(--min-font-size));
+}
+.textLayer :is(span,br) {
+  color:transparent; position:absolute; white-space:pre; cursor:text; transform-origin:0 0; user-select:text;
+  font-size:calc(var(--text-scale-factor) * var(--font-height,0px));
+  transform:rotate(var(--rotate,0deg)) scaleX(var(--scale-x,1)) scale(calc(1 / var(--min-font-size)));
+}
+.textLayer ::selection { background:#5496ed66; color:transparent }
+#pdf-content[data-colors=night] .textLayer { color-scheme:dark }

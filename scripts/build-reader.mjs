@@ -43,6 +43,7 @@ for (const [source, target] of [
 ]) {
   await writeFile(new URL(`dist/licenses/${target}`, pluginRoot), await readFile(new URL(`../node_modules/pdfjs-dist/${source}`, import.meta.url)));
 }
+await writeFile(new URL("dist/licenses/fflate.txt", pluginRoot), await readFile(new URL("src/vendor/fflate-LICENSE.txt", pluginRoot)));
 await writeFile(new URL("dist/reader.html", pluginRoot), html);
 await build({
   entryPoints: [new URL("src/server.mjs", pluginRoot).pathname],
@@ -53,4 +54,4 @@ await build({
   target: "node24",
   define: { READER_HTML: JSON.stringify(html) },
 });
-console.log("Built Margio 0.6.1");
+console.log("Built Margio 0.7.1");

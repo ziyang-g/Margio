@@ -2,6 +2,10 @@
 
 The following packages are included in the generated Margio distribution. Their license texts follow. PDF.js also distributes CMaps and fonts; their notices are in plugins/codex-reader/dist/licenses/.
 
+## fflate@0.8.2
+
+License: MIT. The bundled license is available in [fflate.txt](plugins/codex-reader/dist/licenses/fflate.txt).
+
 ## @modelcontextprotocol/ext-apps@1.7.5
 
 License: MIT

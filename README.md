@@ -6,11 +6,12 @@ Read local books in the Codex sidebar while your tasks run.
 
 ## Features
 
-- Import PDF, TXT, and Markdown files; search, sort, and remove books. Your library, reading settings, and progress are saved locally.
+- Import PDF, EPUB, TXT, and Markdown files; search, sort, and remove books. Your library, reading settings, and progress are saved locally.
 - Read PDFs in single-page or continuous-scroll mode, turn pages with the left and right arrow keys, zoom, and use a night color scheme. Adjust font size and reading width for text.
+- Use tables of contents, in-book search, bookmarks, highlights, notes, focus mode, and ask Codex about selected text. Task notifications depend on host support and hook trust and may not be available in every environment.
 - Follow the theme and language provided by Codex. The interface supports English and Chinese; if the host does not provide a language, Margio uses the runtime language. Other languages fall back to English.
 
-EPUB and DRM-protected Apple Books are not supported. Some scanned PDFs or unusual layouts may not display as expected. The PDF night color scheme may change image colors.
+Unencrypted EPUB 2 and EPUB 3 are supported. DRM-protected books are not supported. Some scanned PDFs or unusual layouts may not display as expected. The PDF night color scheme may change image colors.
 
 ## Requirements
 
@@ -48,7 +49,7 @@ Quit Codex completely and reopen it after installation.
 
 1. Open a conversation in Codex and click the sidebar button in the upper-right corner.
 2. In the sidebar's new tab, click **···** next to **New**, then select **Margio**. The entry point may vary between Codex versions.
-3. Click **Add books** and select local PDF, TXT, or Markdown files. Once the import finishes, select a book from your library to start reading.
+3. Click **Add books** and select local PDF, EPUB, TXT, or Markdown files. Once the import finishes, select a book from your library to start reading.
 4. Reopen the book from your library to continue from your saved position. Whether the sidebar tab stays open across conversations is controlled by Codex.
 
 ### 4. Adjust your reading experience
@@ -64,7 +65,7 @@ Click **Settings** while reading to change the background, reading mode, or read
 
 ## Local data
 
-Margio stores imported book copies, the library index, preferences, and PDF reading positions in `~/.codex/reader-progress/`. Removing a book deletes Margio's local copy, but not your original file; the PDF's saved page position is retained. Back up this directory as needed. Uninstalling the plugin should not be treated as deleting this data.
+Margio stores imported book copies, the library index, preferences, and PDF reading positions in `~/.codex/reader-progress/`. Removing a book deletes Margio's local copy, but not your original file; the PDF's saved page position, bookmarks, highlights, and notes are retained for a matching reimport. Back up this directory as needed. Uninstalling the plugin should not be treated as deleting this data.
 
 The app's UI resource declares no additional network domains. Book selection and storage use the local plugin process; refer to the host's documentation for Codex's own network behavior and privacy settings.
 
